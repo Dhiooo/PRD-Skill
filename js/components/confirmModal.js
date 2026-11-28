@@ -8,6 +8,7 @@ import { formatRupiah, escapeHtml } from '../utils/formatter.js';
 import { calculateSummaryMetrics, createBankReadinessTicket } from '../core/billingService.js';
 import { canConfirmBankRedirect } from '../utils/validator.js';
 import {
+  getState,
   closeConfirmationModal,
   setIdentityVerified,
   completeCheckout,
@@ -37,7 +38,7 @@ export function renderBankTicket(state) {
           </div>
           <div>
             <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-200/70 px-2.5 py-0.5 rounded-md">
-              Tahap 3 Selesai — Validasi Terkunci
+              Validasi Terkunci — Siap Bank
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950 mt-1">
               Tiket Pembayaran Siap Diteruskan ke Bank Mitra UMM
@@ -143,6 +144,17 @@ export function renderConfirmModal(state) {
   const metrics = calculateSummaryMetrics(bills, selectedBillIds);
   const canSubmitBank = canConfirmBankRedirect(metrics.selectedBills, isIdentityVerified);
 
+  // Jika modal sudah terbuka, perbarui status tombol & checkbox secara in-place
+  // agar posisi scroll modal tidak melompat ke atas saat checkbox dicentang
+  const existingBackdrop = document.getElementById('confirmation-modal-backdrop');
+  if (existingBackdrop) {
+    const verifyCheckbox = document.getElementById('modal-verify-identity-checkbox');
+    const confirmBtn = document.getElementById('modal-confirm-bank-btn');
+    if (verifyCheckbox) verifyCheckbox.checked = Boolean(isIdentityVerified);
+    if (confirmBtn) confirmBtn.disabled = !canSubmitBank;
+    return;
+  }
+
   root.innerHTML = `
     <div
       id="confirmation-modal-backdrop"
@@ -159,7 +171,7 @@ export function renderConfirmModal(state) {
         <div class="bg-umm-maroon text-white px-6 py-4 flex items-center justify-between gap-4">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest text-red-200 block">
-              Langkah 2 dari 3 — Validasi Akhir
+              Validasi Akhir Pembayaran
             </span>
             <h2 id="confirm-modal-title" class="text-lg font-extrabold">
               Konfirmasi Identitas &amp; Rincian Tagihan
@@ -298,8 +310,16 @@ export function renderConfirmModal(state) {
   });
 
   document.getElementById('modal-confirm-bank-btn')?.addEventListener('click', () => {
-    if (!canSubmitBank) return;
-    const ticket = createBankReadinessTicket(student, metrics.selectedBills);
+    const currentState = getState();
+    const currentMetrics = calculateSummaryMetrics(
+      currentState.bills,
+      currentState.selectedBillIds
+    );
+    if (!canConfirmBankRedirect(currentMetrics.selectedBills, currentState.isIdentityVerified)) {
+      return;
+    }
+
+    const ticket = createBankReadinessTicket(currentState.student, currentMetrics.selectedBills);
     completeCheckout(ticket);
     restoreFocusAfterModal();
     showToast('Validasi berhasil! Tiket kesiapan pembayaran bank telah dibuat.', 'success', 3500);
@@ -307,8 +327,6 @@ export function renderConfirmModal(state) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Fokus otomatis ke tombol tutup atau checkbox verifikasi saat modal pertama kali muncul
-  if (!isIdentityVerified) {
-    document.getElementById('modal-verify-identity-checkbox')?.focus();
-  }
+  // Fokus ke tombol tutup saat modal pertama kali muncul agar tampilan tetap mulai dari atas (Nama & NIM)
+  document.getElementById('modal-close-x-btn')?.focus();
 }
