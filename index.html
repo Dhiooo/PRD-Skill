@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info KHS UMM — Pembayaran Tagihan Akademik (PRD + UX Skill)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            umm: {
+              maroon: '#8B151B',
+              dark: '#6D0F14',
+              light: '#FDF2F2',
+              gold: '#D97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Modular Design System Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+<body class="app-shell antialiased selection:bg-umm-maroon selection:text-white">
+
+  <!-- Screen Reader Live Region (A11y Pillar 7) -->
+  <div id="sr-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Toast Notification Container (Micro-Interactions Pillar 5) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- 1. Top Portal Navbar -->
+  <header id="navbar-header-root"></header>
+
+  <!-- 2. Breadcrumb & 3-Step Transaction Progress Stepper -->
+  <section id="stepper-header-root" aria-label="Tahapan pembayaran tagihan"></section>
+
+  <!-- 3. Main Content Workspace -->
+  <main class="main-workspace app-container space-y-6">
+
+    <!-- Skeleton Loading State (Ditampilkan singkat saat inisialisasi GET data) -->
+    <div id="loading-skeleton" class="space-y-6" aria-label="Memuat data tagihan mahasiswa">
+      <div class="surface-card p-6 space-y-4">
+        <div class="h-4 w-40 rounded skeleton-shimmer"></div>
+        <div class="h-7 w-72 rounded skeleton-shimmer"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="h-16 rounded-xl skeleton-shimmer"></div>
+          <div class="h-16 rounded-xl skeleton-shimmer"></div>
+          <div class="h-16 rounded-xl skeleton-shimmer"></div>
+        </div>
+      </div>
+      <div class="surface-card p-6 space-y-3">
+        <div class="h-6 w-56 rounded skeleton-shimmer"></div>
+        <div class="h-12 w-full rounded-lg skeleton-shimmer"></div>
+        <div class="h-12 w-full rounded-lg skeleton-shimmer"></div>
+        <div class="h-12 w-full rounded-lg skeleton-shimmer"></div>
+      </div>
+    </div>
+
+    <!-- Real Application Views (Hidden until data loaded) -->
+    <div id="app-content" class="hidden space-y-6">
+      <!-- Post-Confirmation Bank Readiness Ticket (Muncul setelah verifikasi modal) -->
+      <div id="bank-ticket-root"></div>
+
+      <!-- Student Trust & Verified Financial Summary Card -->
+      <div id="student-trust-card-root"></div>
+
+      <!-- Adaptive Billing List (Grouped Desktop Table + Mobile Cards) -->
+      <div id="billing-list-root"></div>
+    </div>
+
+  </main>
+
+  <!-- 4. Sticky Checkout Summary Drawer (AC-06 & UI-03) -->
+  <aside id="summary-drawer-root" aria-label="Ringkasan pembayaran terpilih"></aside>
+
+  <!-- 5. Two-Layer Identity Verification Modal (AC-04, UI-04, AC-07) -->
+  <div id="confirm-modal-root"></div>
+
+  <!-- Bootstrap Application via Native ES Module -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
