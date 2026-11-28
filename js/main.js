@@ -8,7 +8,6 @@ import { fetchStudentBillingData } from './core/billingService.js';
 import { initA11yListeners } from './core/a11yManager.js';
 
 import { renderNavbarHeader } from './components/navbarHeader.js';
-import { renderStepperHeader } from './components/stepperHeader.js';
 import { renderStudentTrustCard } from './components/studentTrustCard.js';
 import { renderBillingList } from './components/billingList.js';
 import { renderSummaryDrawer } from './components/summaryDrawer.js';
@@ -16,7 +15,6 @@ import { renderBankTicket, renderConfirmModal } from './components/confirmModal.
 
 function renderApplication(state) {
   renderNavbarHeader(state);
-  renderStepperHeader(state);
 
   const skeletonEl = document.getElementById('loading-skeleton');
   const appContentEl = document.getElementById('app-content');
@@ -40,7 +38,7 @@ function renderApplication(state) {
 async function bootstrap() {
   initA11yListeners();
 
-  // Render kerangka awal (navbar + stepper + skeleton loader)
+  // Render kerangka awal (navbar + skeleton loader)
   renderApplication(getState());
 
   // Berlangganan setiap perubahan state reaktif
