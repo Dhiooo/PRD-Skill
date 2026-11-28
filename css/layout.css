@@ -1,0 +1,71 @@
+/* ==========================================================================
+   LAYOUT & ADAPTIVE RESPONSIVE GRID
+   Mengatur struktur halaman utama, sticky checkout drawer, dan transisi layar.
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 72rem; /* 1152px */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .app-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.main-workspace {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 11rem; /* Ruang aman agar konten terbawah tidak tertutup sticky drawer */
+}
+
+/* Sticky Checkout Summary Bar (AC-06 & UI-03) */
+.sticky-checkout-drawer {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background-color: var(--color-bg-surface);
+  border-top: 2px solid var(--color-umm-maroon);
+  box-shadow: var(--shadow-drawer);
+}
+
+/* Adaptive Hybrid Visibility (Desktop Table vs Mobile Cards) */
+.desktop-table-wrapper {
+  display: none;
+}
+
+.mobile-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .desktop-table-wrapper {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .mobile-cards-wrapper {
+    display: none;
+  }
+}
