@@ -2,6 +2,10 @@
 
 Semua perubahan dan iterasi pengembangan pada prototipe **Menu Pembayaran Info KHS UMM (Versi PRD + UX Skill)** didokumentasikan di berkas ini.
 
+## [2.3.0] - 2026-11-28
+### Added
+- **Live Production Deployment (`README.md`, `docs/UX_COMPARISON_BENCHMARK.md`):** Menambahkan tautan *live demo* Vercel (`https://prdskill.vercel.app/`) ke dokumentasi proyek sebagai bukti publikasi aplikasi hasil eksperimen.
+
 ## [2.2.2] - 2026-11-28
 ### Changed
 - **Dynamic Viewport-Aware Toast Positioning (`index.html`, `js/main.js`):** Mengubah posisi `#toast-container` dari jarak statis `top-20` menjadi kalkulasi dinamis mengikuti posisi *navbar* portal (`Math.max(16, navBottom + 12)`), sehingga notifikasi tetap berada di pojok kanan atas (`16px`) saat pengguna men-*scroll* ke bawah dan otomatis turun ke bawah *navbar* merah saat halaman kembali ke posisi paling atas.

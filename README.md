@@ -4,11 +4,13 @@
 **NIM:** 202310370311197  
 **Tanggal Analisis:** 28 November 2026  
 **Eksperimen:** Worksheet 12 — Vibe Coding Prototype (Repository 2: PRD + UX Skill)  
+**Live Deployment (Vercel):** [https://prdskill.vercel.app/](https://prdskill.vercel.app/)  
 
 ---
 
 ## 0. EXPERIMENT CONTEXT & ARCHITECTURE ARTIFACTS
 Repository ini merupakan **eksperimen pembanding (Versi 2: PRD + UX Skill)** terhadap Repository 1 (`infokhs-payment-prd-only`). Dokumen PRD di bawah ini dipertahankan **identik sebagai variabel kontrol**, sementara peningkatan arsitektur antarmuka, psikologi kepercayaan finansial, aksesibilitas, dan mikro-interaksi dikendalikan oleh dokumen tata kelola AI berikut:
+- **Live Application:** [https://prdskill.vercel.app/](https://prdskill.vercel.app/) — Prototipe interaktif ter-deploy di Vercel.
 - **UX Skill Specification:** [`skills/ux-skill.md`](skills/ux-skill.md) — Standar 7 Pilar UX Engineering untuk antarmuka pembayaran akademik.
 - **AI Agent Blueprint:** [`agent.md`](agent.md) — Kontrak instruksi sistem, urutan pembacaan konteks, aturan modularitas, dan *self-audit checklist*.
 - **UX Benchmark Report:** [`docs/UX_COMPARISON_BENCHMARK.md`](docs/UX_COMPARISON_BENCHMARK.md) — Audit komparatif teknis & UX antara Repo 1 (*Baseline*) dan Repo 2 (*Enhanced*).
