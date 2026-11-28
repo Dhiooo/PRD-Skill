@@ -1,6 +1,6 @@
 /**
- * Komponen Sticky Checkout Summary Drawer (AC-01, AC-05, AC-06, AC-07, UI-03, UI-05)
- * Menampilkan rincian kategori dana, chip item utuh, dan total real-time.
+ * Komponen Floating Checkout Summary Drawer (AC-01, AC-05, AC-06, AC-07, UI-03, UI-05)
+ * Muncul otomatis saat >= 1 tagihan dipilih dan tetap mengunci di bawah saat di-scroll.
  */
 
 import { formatRupiah, escapeHtml } from '../utils/formatter.js';
@@ -15,7 +15,26 @@ export function renderSummaryDrawer(state) {
   if (!root || state.isLoading) return;
 
   const metrics = calculateSummaryMetrics(state.bills, state.selectedBillIds);
+  const existingDrawer = root.querySelector('.sticky-checkout-drawer');
+
+  // Sembunyikan footbar sepenuhnya jika belum ada tagihan yang dipilih (0 item)
+  if (metrics.selectedCount === 0) {
+    if (existingDrawer) {
+      existingDrawer.classList.remove('is-visible');
+      existingDrawer.setAttribute('aria-hidden', 'true');
+      existingDrawer.querySelectorAll('button').forEach((btn) => {
+        btn.disabled = true;
+      });
+    } else {
+      root.innerHTML = '';
+    }
+    return;
+  }
+
   const canProceed = canProceedToConfirmation(metrics.selectedBills);
+  const wasAlreadyVisible = Boolean(
+    existingDrawer && existingDrawer.classList.contains('is-visible')
+  );
 
   const categorySummaryHtml =
     metrics.categoryBreakdown.length > 0
@@ -34,26 +53,23 @@ export function renderSummaryDrawer(state) {
       : '';
 
   // UI-05 & AC-05: Nama jenis biaya ditampilkan utuh tanpa pemotongan
-  const selectedItemsHtml =
-    metrics.selectedCount === 0
-      ? `<p class="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Belum ada tagihan yang dipilih. Silakan centang satu atau beberapa tagihan aktif pada daftar di atas.
-        </p>`
-      : `<div class="mt-1.5 flex flex-wrap gap-1.5 max-h-20 overflow-y-auto pr-1">
-          ${metrics.selectedBills
-            .map(
-              (bill) => `
-              <span class="inline-flex items-center gap-1.5 bg-umm-light border border-red-200 text-slate-900 font-semibold text-xs px-2.5 py-1 rounded-lg whitespace-normal break-words">
-                <span>${escapeHtml(bill.jenisBiaya)}</span>
-                <span class="font-mono tabular-nums text-umm-maroon font-bold">(${formatRupiah(bill.sisaKekurangan)})</span>
-              </span>
-            `
-            )
-            .join('')}
-        </div>`;
+  const selectedItemsHtml = `
+    <div class="mt-1.5 flex flex-wrap gap-1.5 max-h-20 overflow-y-auto pr-1">
+      ${metrics.selectedBills
+        .map(
+          (bill) => `
+          <span class="inline-flex items-center gap-1.5 bg-umm-light border border-red-200 text-slate-900 font-semibold text-xs px-2.5 py-1 rounded-lg whitespace-normal break-words">
+            <span>${escapeHtml(bill.jenisBiaya)}</span>
+            <span class="font-mono tabular-nums text-umm-maroon font-bold">(${formatRupiah(bill.sisaKekurangan)})</span>
+          </span>
+        `
+        )
+        .join('')}
+    </div>
+  `;
 
   root.innerHTML = `
-    <div class="sticky-checkout-drawer">
+    <div class="sticky-checkout-drawer ${wasAlreadyVisible ? 'is-visible' : ''}" aria-hidden="false">
       <div class="app-container py-3.5 sm:py-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
           <!-- Kiri: Item Terpilih & Rincian Kategori -->
@@ -65,17 +81,13 @@ export function renderSummaryDrawer(state) {
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-umm-maroon text-white tabular-nums">
                 ${metrics.selectedCount} Tagihan
               </span>
-              ${
-                metrics.selectedCount > 0
-                  ? `<button
-                      type="button"
-                      id="drawer-clear-btn"
-                      class="text-xs font-semibold text-slate-500 hover:text-umm-maroon underline ml-1 focus-ring-umm rounded"
-                    >
-                      Batalkan Pilihan
-                    </button>`
-                  : ''
-              }
+              <button
+                type="button"
+                id="drawer-clear-btn"
+                class="text-xs font-semibold text-slate-500 hover:text-umm-maroon underline ml-1 focus-ring-umm rounded"
+              >
+                Batalkan Pilihan
+              </button>
             </div>
 
             ${selectedItemsHtml}
@@ -109,6 +121,13 @@ export function renderSummaryDrawer(state) {
       </div>
     </div>
   `;
+
+  // Picu animasi slide-up jika baru muncul dari kondisi 0 pilihan
+  if (!wasAlreadyVisible) {
+    requestAnimationFrame(() => {
+      root.querySelector('.sticky-checkout-drawer')?.classList.add('is-visible');
+    });
+  }
 
   document.getElementById('drawer-clear-btn')?.addEventListener('click', () => {
     clearSelection();
