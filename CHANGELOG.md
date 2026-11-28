@@ -2,6 +2,10 @@
 
 Semua perubahan dan iterasi pengembangan pada prototipe **Menu Pembayaran Info KHS UMM (Versi PRD + UX Skill)** didokumentasikan di berkas ini.
 
+## [2.2.2] - 2026-11-28
+### Changed
+- **Dynamic Viewport-Aware Toast Positioning (`index.html`, `js/main.js`):** Mengubah posisi `#toast-container` dari jarak statis `top-20` menjadi kalkulasi dinamis mengikuti posisi *navbar* portal (`Math.max(16, navBottom + 12)`), sehingga notifikasi tetap berada di pojok kanan atas (`16px`) saat pengguna men-*scroll* ke bawah dan otomatis turun ke bawah *navbar* merah saat halaman kembali ke posisi paling atas.
+
 ## [2.2.1] - 2026-11-28
 ### Fixed
 - **Bank Ticket Re-animation Flicker (`js/components/confirmModal.js`):** Mencegah `renderBankTicket` menimpa ulang DOM dan memutar ulang animasi `animate-ticket-in` setiap kali pengguna mencentang atau menghapus centang *checkbox* saat tiket validasi bank masih terbuka di halaman.
