@@ -1,6 +1,6 @@
 /* ==========================================================================
    COMPONENT STYLES
-   Gaya khusus stepper, nominal terkunci, kartu tagihan, badge, dan modal.
+   Gaya khusus kontrol checkbox, nominal read-only, kartu tagihan, badge, dan modal.
    ========================================================================== */
 
 /* Surface Card */
@@ -9,6 +9,11 @@
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+}
+
+/* Custom Brand Checkbox Accent (Maroon UMM) */
+input[type="checkbox"] {
+  accent-color: var(--color-umm-maroon, #8B151B);
 }
 
 /* Locked Nominal Input (FR-03, UI-01, AC-02) */
@@ -53,7 +58,7 @@
   outline-offset: 2px;
 }
 
-/* Category Pill Badges */
+/* Category Pill Badges — Unified Neutral Slate */
 .category-pill {
   display: inline-flex;
   align-items: center;
@@ -63,30 +68,18 @@
   font-weight: 700;
   letter-spacing: 0.025em;
   text-transform: uppercase;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 
-.category-spp {
-  background-color: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.category-dpp {
-  background-color: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
-}
-
-.category-praktikum {
-  background-color: #f5f3ff;
-  color: #5b21b6;
-  border: 1px solid #ddd6fe;
-}
-
+.category-spp,
+.category-dpp,
+.category-praktikum,
 .category-her {
-  background-color: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 
 /* Modal Backdrop */

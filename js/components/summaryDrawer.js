@@ -98,7 +98,7 @@ export function renderSummaryDrawer(state) {
           <div class="flex items-center justify-between lg:justify-end gap-4 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
             <div class="text-left lg:text-right" aria-live="polite" aria-atomic="true">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Total Pembayaran Terkunci
+                Total Pembayaran
               </p>
               <p class="text-xl sm:text-2xl font-extrabold text-umm-maroon font-mono tabular-nums tracking-tight">
                 ${formatRupiah(metrics.selectedTotal)}

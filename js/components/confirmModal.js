@@ -106,7 +106,7 @@ export function renderBankTicket(state) {
         </ul>
 
         <div class="flex items-center justify-between bg-emerald-900 text-white rounded-xl px-4 py-3 mt-2">
-          <span class="text-xs font-bold uppercase tracking-wider">Total Nominal Transfer Terkunci</span>
+          <span class="text-xs font-bold uppercase tracking-wider">Total Nominal Transfer</span>
           <span class="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-amber-300">
             ${formatRupiah(ticket.grandTotal)}
           </span>
@@ -135,17 +135,21 @@ export function renderConfirmModal(state) {
   const root = document.getElementById('confirm-modal-root');
   if (!root) return;
 
+  // Bebaskan kembali scroll halaman utama saat modal tertutup
   if (!state.isModalOpen || !state.student) {
+    document.body.style.overflow = '';
     root.innerHTML = '';
     return;
   }
+
+  // Kunci scroll halaman belakang selama modal aktif
+  document.body.style.overflow = 'hidden';
 
   const { student, bills, selectedBillIds, isIdentityVerified } = state;
   const metrics = calculateSummaryMetrics(bills, selectedBillIds);
   const canSubmitBank = canConfirmBankRedirect(metrics.selectedBills, isIdentityVerified);
 
-  // Jika modal sudah terbuka, perbarui status tombol & checkbox secara in-place
-  // agar posisi scroll modal tidak melompat ke atas saat checkbox dicentang
+  // Perbarui status tombol & checkbox secara in-place agar scroll modal tidak melompat
   const existingBackdrop = document.getElementById('confirmation-modal-backdrop');
   if (existingBackdrop) {
     const verifyCheckbox = document.getElementById('modal-verify-identity-checkbox');
@@ -158,7 +162,7 @@ export function renderConfirmModal(state) {
   root.innerHTML = `
     <div
       id="confirmation-modal-backdrop"
-      class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
@@ -190,25 +194,25 @@ export function renderConfirmModal(state) {
         </div>
 
         <!-- Body Modal -->
-        <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-          <!-- UI-04 & FR-05: Nama & NIM Mahasiswa dengan Font Tebal di Posisi Paling Atas -->
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4">
-            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-2">
-              <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto overscroll-contain">
+          <!-- UI-04 & FR-05: Kartu Identitas Netral Terverifikasi (Non-Warning) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">
+              <svg class="w-4 h-4 text-umm-maroon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              <span>Validasi Identitas Tujuan Pembayaran</span>
+              <span>Identitas Tujuan Pembayaran Terverifikasi</span>
             </div>
 
             <div class="space-y-1 text-slate-900">
               <p class="text-base sm:text-lg font-bold leading-snug">
-                Nama Mahasiswa: <span class="font-extrabold underline decoration-amber-400 decoration-2">${escapeHtml(student.nama)}</span>
+                Nama Mahasiswa: <span class="font-extrabold text-slate-950">${escapeHtml(student.nama)}</span>
               </p>
               <p class="text-base sm:text-lg font-bold font-mono tabular-nums leading-snug">
-                NIM: <span class="font-extrabold">${escapeHtml(student.nim)}</span>
+                NIM: <span class="font-extrabold text-slate-950">${escapeHtml(student.nim)}</span>
               </p>
-              <p class="text-xs sm:text-sm text-slate-700 pt-0.5">
-                Program Studi: <strong class="font-semibold">${escapeHtml(student.jurusan)} — ${escapeHtml(student.fakultas)}</strong>
+              <p class="text-xs sm:text-sm text-slate-600 pt-0.5">
+                Program Studi: <strong class="font-semibold text-slate-800">${escapeHtml(student.jurusan)} — ${escapeHtml(student.fakultas)}</strong>
               </p>
             </div>
           </div>
@@ -245,7 +249,7 @@ export function renderConfirmModal(state) {
           <div class="bg-slate-900 text-white rounded-xl px-5 py-4 flex items-center justify-between gap-4">
             <div>
               <p class="text-xs text-slate-300 uppercase tracking-wider font-bold">Total Nominal Transfer</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Nominal terkunci otomatis sesuai database UMM</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Nominal ditarik otomatis sesuai database UMM</p>
             </div>
             <p class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-amber-400 tracking-tight">
               ${formatRupiah(metrics.selectedTotal)}
@@ -292,6 +296,7 @@ export function renderConfirmModal(state) {
   `;
 
   const handleClose = () => {
+    document.body.style.overflow = '';
     closeConfirmationModal();
     restoreFocusAfterModal();
   };
@@ -319,6 +324,7 @@ export function renderConfirmModal(state) {
       return;
     }
 
+    document.body.style.overflow = '';
     const ticket = createBankReadinessTicket(currentState.student, currentMetrics.selectedBills);
     completeCheckout(ticket);
     restoreFocusAfterModal();

@@ -74,22 +74,15 @@ function renderDesktopRow(bill, isSelected) {
         ${formatRupiah(bill.terbayar)}
       </td>
       <td class="py-3.5 px-3 text-right">
-        <div class="relative inline-flex items-center justify-end">
-          <span class="absolute left-2.5 text-slate-400 pointer-events-none" title="Nominal terkunci otomatis">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </span>
-          <input
-            type="text"
-            value="${formatRupiah(bill.sisaKekurangan)}"
-            disabled
-            readonly
-            tabindex="-1"
-            aria-label="Nominal sisa kekurangan ${escapeHtml(bill.jenisBiaya)} terkunci"
-            class="locked-nominal-field w-40 sm:w-44 pl-7 pr-3 py-1.5 text-right text-xs sm:text-sm font-bold rounded-lg"
-          />
-        </div>
+        <input
+          type="text"
+          value="${formatRupiah(bill.sisaKekurangan)}"
+          disabled
+          readonly
+          tabindex="-1"
+          aria-label="Nominal sisa kekurangan ${escapeHtml(bill.jenisBiaya)}"
+          class="locked-nominal-field w-36 sm:w-40 px-3 py-1.5 text-right text-xs sm:text-sm font-bold rounded-lg"
+        />
       </td>
       <td class="py-3.5 pl-3 pr-5 text-center align-middle">${statusBadge}</td>
     </tr>
@@ -138,7 +131,7 @@ function renderMobileCard(bill, isSelected) {
           ${
             isPaid
               ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">LUNAS</span>`
-              : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AKTIF</span>`
+              : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AKTIF</span>`
           }
         </div>
       </div>
@@ -149,22 +142,15 @@ function renderMobileCard(bill, isSelected) {
           <strong class="text-slate-700 block">${formatDateID(bill.jatuhTempo)}</strong>
         </div>
 
-        <div class="relative inline-flex items-center">
-          <span class="absolute left-2.5 text-slate-400 pointer-events-none">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </span>
-          <input
-            type="text"
-            value="${formatRupiah(bill.sisaKekurangan)}"
-            disabled
-            readonly
-            tabindex="-1"
-            aria-label="Nominal sisa kekurangan ${escapeHtml(bill.jenisBiaya)} terkunci"
-            class="locked-nominal-field w-36 pl-7 pr-2.5 py-1.5 text-right text-xs font-bold rounded-lg"
-          />
-        </div>
+        <input
+          type="text"
+          value="${formatRupiah(bill.sisaKekurangan)}"
+          disabled
+          readonly
+          tabindex="-1"
+          aria-label="Nominal sisa kekurangan ${escapeHtml(bill.jenisBiaya)}"
+          class="locked-nominal-field w-32 px-2.5 py-1.5 text-right text-xs font-bold rounded-lg"
+        />
       </div>
     </article>
   `;
@@ -188,7 +174,7 @@ function renderTableHeader(allActiveSelected, someActiveSelected, hasActiveBills
         <th scope="col" class="py-3.5 px-3 min-w-[250px]">Jenis Biaya / Nama Tagihan</th>
         <th scope="col" class="py-3.5 px-3 text-right">Total Tagihan</th>
         <th scope="col" class="py-3.5 px-3 text-right">Sudah Dibayar</th>
-        <th scope="col" class="py-3.5 px-3 text-right min-w-[190px]">Sisa Kekurangan (Terkunci)</th>
+        <th scope="col" class="py-3.5 px-3 text-right min-w-[170px]">Sisa Kekurangan</th>
         <th scope="col" class="py-3.5 pl-3 pr-5 text-center">Status</th>
       </tr>
     </thead>
