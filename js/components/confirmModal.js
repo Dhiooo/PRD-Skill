@@ -17,15 +17,25 @@ import {
 import { showToast } from '../utils/toast.js';
 import { restoreFocusAfterModal, announceToScreenReader } from '../core/a11yManager.js';
 
+let lastRenderedTicket = null;
+
 export function renderBankTicket(state) {
   const root = document.getElementById('bank-ticket-root');
   if (!root) return;
 
   const ticket = state.completedTicket;
   if (!ticket) {
+    lastRenderedTicket = null;
     root.innerHTML = '';
     return;
   }
+
+  // Jangan render ulang DOM tiket hijau jika tiket yang sama sudah tampil,
+  // agar animasi animate-ticket-in tidak terpicu ulang saat checkbox dicentang/dihapus.
+  if (lastRenderedTicket === ticket && root.innerHTML !== '') {
+    return;
+  }
+  lastRenderedTicket = ticket;
 
   root.innerHTML = `
     <section class="animate-ticket-in bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-5 sm:p-6 shadow-md" role="region" aria-label="Tiket validasi pembayaran siap bank">

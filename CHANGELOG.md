@@ -2,6 +2,10 @@
 
 Semua perubahan dan iterasi pengembangan pada prototipe **Menu Pembayaran Info KHS UMM (Versi PRD + UX Skill)** didokumentasikan di berkas ini.
 
+## [2.2.1] - 2026-11-28
+### Fixed
+- **Bank Ticket Re-animation Flicker (`js/components/confirmModal.js`):** Mencegah `renderBankTicket` menimpa ulang DOM dan memutar ulang animasi `animate-ticket-in` setiap kali pengguna mencentang atau menghapus centang *checkbox* saat tiket validasi bank masih terbuka di halaman.
+
 ## [2.2.0] - 2026-11-28
 ### Changed
 - **Visual De-cluttering on Billing Rows (`js/components/billingList.js`):** Menghapus ikon gembok berulang pada kolom nominal di setiap baris tabel dan kartu *mobile* agar mata pengguna lebih nyaman memindai angka.
