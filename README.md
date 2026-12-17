@@ -118,7 +118,7 @@ Buka versi produksi yang sudah ter-deploy di Vercel:
 ### Opsi 2 — VS Code Live Server (Paling Praktis)
 1. *Clone* repository ini (atau ekstrak arsip ZIP):
    ```bash
-   git clone [https://github.com/dhiooo/PRD-Skill.git](https://github.com/dhiooo/PRD-Skill.git)
+   git clone https://github.com/dhiooo/PRD-Skill.git
    cd PRD-Skill
    ```
 2. Buka folder proyek di **Visual Studio Code**.
