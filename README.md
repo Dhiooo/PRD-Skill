@@ -104,3 +104,38 @@ Aplikasi dibangun menggunakan **Native ES Modules (`import`/`export`)**, **React
 - `js/utils/` — `formatter.js` (IDR & tanggal), `validator.js` (penjaga integritas), dan `toast.js` (notifikasi instan).
 - `js/components/` — `navbarHeader.js`, `studentTrustCard.js`, `billingList.js`, `summaryDrawer.js` (*dynamic floating bar*), dan `confirmModal.js`.
 - `js/main.js` — *Entry point* utama aplikasi.
+
+---
+
+## 11. HOW TO RUN LOCALLY (CARA MENJALANKAN)
+Proyek ini tidak memerlukan `npm install`, *bundler*, maupun proses *build*. Namun, karena seluruh logika dimuat menggunakan **Native ES Modules** (`<script type="module" src="./js/main.js"></script>`), berkas `index.html` **harus dijalankan melalui HTTP server lokal** (bukan dibuka langsung via protokol `file://` / klik dua kali) agar tidak terblokir kebijakan CORS browser.
+
+### Opsi 1 — Akses Langsung (Tanpa Instalasi)
+Buka versi produksi yang sudah ter-deploy di Vercel:  
+[https://prdskill.vercel.app/](https://prdskill.vercel.app/)
+
+### Opsi 2 — VS Code Live Server (Paling Praktis)
+1. *Clone* repository ini (atau ekstrak arsip ZIP):
+   ```bash
+   git clone [https://github.com/dhiooo/PRD-Skill.git](https://github.com/dhiooo/PRD-Skill.git)
+   cd PRD-Skill
+   ```
+2. Buka folder proyek di **Visual Studio Code**.
+3. Pastikan ekstensi **Live Server** (Ritwick Dey) sudah terpasang.
+4. Klik kanan pada `index.html` → pilih **Open with Live Server**.
+
+### Opsi 3 — Python HTTP Server
+Jalankan perintah berikut dari dalam folder *root* proyek (sejajar `index.html`):
+```bash
+python -m http.server 8000
+```
+Lalu buka `http://localhost:8000` di browser. *(Pada macOS/Linux tertentu gunakan `python3 -m http.server 8000`.)*
+
+### Opsi 4 — Node.js (`npx serve`)
+Jika Node.js tersedia di komputer:
+```bash
+npx serve .
+```
+Lalu buka URL lokal yang muncul di terminal (umumnya `http://localhost:3000`).
+
+> **Catatan Koneksi Internet & Data:** Koneksi internet diperlukan saat membuka halaman agar **Tailwind CSS CDN** (`cdn.tailwindcss.com`) termuat sempurna. Seluruh data mahasiswa dan tagihan berasal dari data simulasi lokal (`js/data/mockBillingData.js`) sehingga tidak memerlukan *database* maupun *backend* terpisah.
