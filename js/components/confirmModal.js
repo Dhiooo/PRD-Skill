@@ -41,7 +41,7 @@ export function renderBankTicket(state) {
     <section class="animate-ticket-in bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-5 sm:p-6 shadow-md" role="region" aria-label="Tiket validasi pembayaran siap bank">
       <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-4 border-b border-emerald-200">
         <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
             </svg>

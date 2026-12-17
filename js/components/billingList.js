@@ -41,7 +41,7 @@ function renderDesktopRow(bill, isSelected) {
       />`;
 
   const statusBadge = isPaid
-    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-xs">
+    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-sm">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
@@ -94,7 +94,7 @@ function renderMobileCard(bill, isSelected) {
   const cardBorder = isPaid
     ? 'bg-slate-50 border-slate-200 opacity-75'
     : isSelected
-      ? 'bg-umm-maroon-soft border-umm-maroon ring-1 ring-umm-maroon cursor-pointer'
+      ? 'bg-umm-light border-umm-maroon ring-1 ring-umm-maroon cursor-pointer'
       : 'bg-white border-slate-200 hover:border-slate-300 cursor-pointer';
 
   return `
@@ -200,7 +200,7 @@ export function renderBillingList(state) {
   const filterButtonsHtml = FILTER_OPTIONS.map((opt) => {
     const isActive = opt.key === currentFilter;
     const btnClass = isActive
-      ? 'bg-umm-maroon text-white shadow-xs'
+      ? 'bg-umm-maroon text-white shadow-sm'
       : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
     return `
       <button
