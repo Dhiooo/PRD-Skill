@@ -173,6 +173,7 @@ Lebar dan tinggi `6px × 6px`, *track* menggunakan `--color-bg-page` (`#f1f5f9`)
 
 ### 7.1 Perbaikan Selesai
 - ~~**Kompatibilitas `shadow-xs` (Tailwind v4):**~~ *(Selesai pada `v2.4.0`)* — Seluruh penggunaan `shadow-xs` pada `js/components/billingList.js` (baris 44 dan 203) serta `js/components/confirmModal.js` (baris 44) telah diganti menjadi `shadow-sm` agar kompatibel dengan Tailwind CSS CDN v3.
+- ~~**Token `bg-umm-maroon-soft` belum terdaftar di Tailwind:**~~ *(Selesai)* — Kelas latar kartu *mobile* terpilih pada `js/components/billingList.js` (baris 97) sudah diganti menjadi `bg-umm-light` sesuai `tailwind.config` di `index.html`.
 
 ### 7.2 Temuan Aktif (Backlog Iterasi Berikutnya)
 1. **Token `bg-umm-maroon-soft` belum terdaftar di Tailwind (`billingList.js` baris 97):** Kelas latar kartu *mobile* terpilih memakai `bg-umm-maroon-soft`, padahal `tailwind.config` di `index.html` mendefinisikan `umm.light` (`#FDF2F2`). Disarankan mengganti ke `bg-umm-light`.

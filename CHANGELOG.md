@@ -4,19 +4,25 @@ Semua perubahan dan iterasi pengembangan pada prototipe **Menu Pembayaran Info K
 
 ## [2.4.0] - 2026-12-17
 ### Added
-- **Design System Documentation (`DESIGN-SYSTEM.md`):** Mendokumentasikan token warna, tipografi `tabular-nums`, aturan komponen UI, serta catatan audit konsistensi visual.
+- **Acceptance Criteria Specification (`ACCEPTANCE-CRITERIA.md`):** Menambahkan spesifikasi formal skenario *Given–When–Then* dan *boundary state* untuk `AC-01` s/d `AC-07`, `UX-01`, dan `UX-02`.
+- **Design System Documentation (`DESIGN-SYSTEM.md`):** Mendokumentasikan token warna, verifikasi kontras WCAG 2.1, tipografi `tabular-nums`, aturan komponen UI, serta catatan audit konsistensi visual.
 - **Interaction Specification (`INTERACTION-SPEC.md`):** Mendokumentasikan mikro-interaksi, transisi animasi, mekanisme modal konfirmasi, posisi dinamis *toast*, dan aksesibilitas *keyboard*.
 - **UX Specification (`UX-SPEC.md`):** Merangkum persona, *user needs* (`UN-01` s/d `UN-04`), arsitektur informasi, alur transaksi *end-to-end*, prinsip *calm financial UI*, serta pemetaan ke 7 Pilar `skills/ux-skill.md`.
 - **Deep Comparison Report (`PRD-VS-PRD-UX-COMPARISON.md`):** Menambahkan analisis perbandingan komprehensif antara Repo 1 (`infokhs-payment-prd-only`) dan Repo 2 (`prd-skill`), lengkap dengan metrik arsitektur, perbandingan UX *side-by-side*, ringkasan hasil *Usability Testing* (Useberry & Worksheet 13, `n = 6`), koreksi atas `docs/UX_COMPARISON_BENCHMARK.md`, dan daftar backlog iterasi berikutnya.
 
+### Changed
+- **AI Agent Blueprint (`agent.md` → `AGENTS.md`):** Menyesuaikan nama berkas kontrak agen menjadi `AGENTS.md`, menambahkan `ACCEPTANCE-CRITERIA.md`, `UX-SPEC.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, dan `CHANGELOG.md` pada urutan baca wajib, serta menyelaraskan standar kode dan 10 poin *self-audit gate* dengan kode aktual.
+- **Documentation Sync (`README.md`, `docs/ACCEPTANCE_TEST.md`):** Memperbarui Bab 0 dan Bab 10 `README.md` agar mengarah ke `AGENTS.md`, mencantumkan `ACCEPTANCE-CRITERIA.md`, serta mencakup `UX-02` (Bab 1–9 tetap identik sebagai variabel kontrol). Memperbarui bukti verifikasi `AC-02` (tanpa ikon gembok berulang di setiap baris) dan menambahkan baris `UX-02` pada `docs/ACCEPTANCE_TEST.md`.
+
 ### Fixed
-- **Tailwind v3 Shadow Compatibility (`js/components/billingList.js`, `js/components/confirmModal.js`):** Mengganti kelas Tailwind v4 `shadow-xs` menjadi `shadow-sm` pada *badge* status `LUNAS`, tombol filter aktif, dan kotak ikon centang tiket validasi bank (3 titik) agar bayangan ter-render normal pada Tailwind CSS CDN v3.
+- **Tailwind v3 Shadow Compatibility (`js/components/billingList.js`, `js/components/confirmModal.js`):** Mengganti kelas Tailwind v4 `shadow-xs` menjadi `shadow-sm` pada *badge* status `LUNAS` (`billingList.js` baris 44), tombol filter aktif (`billingList.js` baris 203), dan kotak ikon centang tiket validasi bank (`confirmModal.js` baris 44) agar bayangan ter-render normal pada Tailwind CSS CDN v3.
+- **Unregistered Tailwind Token (`js/components/billingList.js`):** Mengganti kelas `bg-umm-maroon-soft` menjadi `bg-umm-light` pada kartu *mobile* terpilih (baris 97) sesuai definisi `tailwind.config` di `index.html`.
 
 ### Removed
 - **Unused Stepper Component (`js/components/stepperHeader.js`):** Menghapus berkas komponen *3-step progress stepper* (74 baris) yang sudah tidak digunakan sejak `v2.1.0`.
 
 ### Notes
-- Beberapa sisa teknis dan temuan minor dari tahap evaluasi sengaja belum diubah pada rilis ini—mencakup `WORKFLOW_STEPS` (`js/config/constants.js`), properti `currentStep` (`js/core/store.js`), token `bg-umm-maroon-soft` (`js/components/billingList.js`), skrip `useberryScript.js` (`index.html`), serta temuan *Usability Testing* Worksheet 13—dan seluruhnya terdokumentasi di `PRD-VS-PRD-UX-COMPARISON.md` untuk iterasi `v2.5.0` / `v3.0.0` mendatang.
+- Beberapa sisa teknis dan temuan minor dari tahap evaluasi sengaja belum diubah pada rilis ini—mencakup `WORKFLOW_STEPS` (`js/config/constants.js`), properti `currentStep` (`js/core/store.js`), skrip `useberryScript.js` (`index.html`), serta temuan *Usability Testing* Worksheet 13—dan seluruhnya terdokumentasi di `PRD-VS-PRD-UX-COMPARISON.md` untuk iterasi `v2.5.0` / `v3.0.0` mendatang.
 
 ## [2.3.0] - 2026-11-28
 ### Added

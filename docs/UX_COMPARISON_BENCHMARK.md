@@ -8,7 +8,7 @@ Dokumen ini merangkum hasil evaluasi perbandingan antara kedua *repository* eksp
 
 | Dimensi Evaluasi | Repo 1: `infokhs-payment-prd-only` | Repo 2: `infokhs-payment-prd-ux-skill` | Dampak Peningkatan |
 | :--- | :--- | :--- | :--- |
-| **Kontrak Instruksi AI** | Tidak ada (`README.md` PRD saja) | `agent.md` + `skills/ux-skill.md` (7 Pilar UX) | AI memiliki batasan kualitas desain, aturan A11y, dan *self-audit gate* yang terukur. |
+| **Kontrak Instruksi AI** | Tidak ada (`README.md` PRD saja) | `AGENTS.md` + `skills/ux-skill.md` (7 Pilar UX) | AI memiliki batasan kualitas desain, aturan A11y, dan *self-audit gate* yang terukur. |
 | **Modularitas Kode** | 11 file (pola *namespace* global `window.InfoKHS`) | 25+ file (**Native ES Modules** + **Pub/Sub Store**) | Pemisahan *concern* bersih antara `config`, `data`, `core`, `utils`, dan `components`. |
 | **Design System** | Konfigurasi warna *inline* di HTML | 4 berkas CSS modular (`tokens`, `layout`, `components`, `animations`) | Konsistensi tipografi `tabular-nums`, aksen warna Maroon UMM, kontras WCAG AA, dan token jarak terpusat. |
 
