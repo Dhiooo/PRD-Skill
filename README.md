@@ -4,6 +4,7 @@
 **NIM:** 202310370311197  
 **Tanggal Analisis:** 28 November 2026  
 **Eksperimen:** Worksheet 12 — Vibe Coding Prototype (Repository 2: PRD + UX Skill)  
+**Repository GitHub:** [https://github.com/dhiooo/PRD-Skill](https://github.com/dhiooo/PRD-Skill)  
 **Live Deployment (Vercel):** [https://prdskill.vercel.app/](https://prdskill.vercel.app/)  
 
 ---
@@ -17,7 +18,7 @@ Repository ini merupakan **eksperimen pembanding (Versi 2: PRD + UX Skill)** ter
 - **Design System:** [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) — Token warna, verifikasi kontras WCAG 2.1, tipografi `tabular-nums`, aturan komponen UI, dan catatan audit visual.
 - **Interaction Specification:** [`INTERACTION-SPEC.md`](INTERACTION-SPEC.md) — Mikro-interaksi, animasi, pengelolaan modal, *toast* dinamis, dan aksesibilitas *keyboard*.
 - **UX Specification:** [`UX-SPEC.md`](UX-SPEC.md) — Persona, *user needs*, arsitektur informasi, alur transaksi *end-to-end*, dan pemetaan 7 Pilar UX.
-- **Deep Comparison Report:** [`PRD-VS-PRD-UX-COMPARISON.md`](PRD-VS-PRD-UX-COMPARISON.md) — Perbandingan mendalam `PRD Only` vs `PRD + UX Skill` (metrik kode, UX *side-by-side*, serta hasil *Usability Testing* Useberry & Worksheet 13).
+- **Deep Comparison Report:** [`PERBANDINGAN PRD ONLY & PRD+SKILL.md`](PERBANDINGAN%20PRD%20ONLY%20%26%20PRD%2BSKILL.md) — Perbandingan mendalam `PRD Only` vs `PRD + UX Skill` (metrik kode, UX *side-by-side*, serta hasil *Usability Testing* Useberry & Worksheet 13).
 - **UX Benchmark Summary:** [`docs/UX_COMPARISON_BENCHMARK.md`](docs/UX_COMPARISON_BENCHMARK.md) — Ringkasan perbandingan teknis & UX antara Repo 1 (*Baseline*) dan Repo 2 (*Enhanced*).
 - **Acceptance Verification:** [`docs/ACCEPTANCE_TEST.md`](docs/ACCEPTANCE_TEST.md) — Hasil pengujian matriks `AC-01` s/d `AC-07`, `UX-01`, dan `UX-02`.
 - **Release History:** [`CHANGELOG.md`](CHANGELOG.md) — Riwayat iterasi pengembangan (`v1.0.0` s/d `v2.4.0`).
@@ -94,7 +95,7 @@ Desain antarmuka portal pembayaran bank pihak ketiga (*Payment Gateway*, *Virtua
 ## 10. MODULAR SOFTWARE ARCHITECTURE
 Aplikasi dibangun menggunakan **Native ES Modules (`import`/`export`)**, **Reactive Pub/Sub State Store**, dan **CSS Design Tokens** tanpa dependensi *bundler* berat:
 - `AGENTS.md` & `skills/ux-skill.md` — Tata kelola AI & spesifikasi desain pengalaman pengguna.
-- `ACCEPTANCE-CRITERIA.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `PRD-VS-PRD-UX-COMPARISON.md`, & `CHANGELOG.md` — Spesifikasi kriteria penerimaan, desain, interaksi, UX, perbandingan eksperimen, dan riwayat rilis.
+- `ACCEPTANCE-CRITERIA.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `PERBANDINGAN PRD ONLY & PRD+SKILL.md`, & `CHANGELOG.md` — Spesifikasi kriteria penerimaan, desain, interaksi, UX, perbandingan eksperimen, dan riwayat rilis.
 - `docs/` — `ACCEPTANCE_TEST.md` (matriks uji penerimaan) & `UX_COMPARISON_BENCHMARK.md` (ringkasan komparasi).
 - `index.html` — Struktur semantik HTML5 dengan dukungan ARIA & *skeleton loader*.
 - `css/` — `tokens.css`, `layout.css`, `components.css`, dan `animations.css`.

@@ -3,7 +3,7 @@
 **Proyek:** Info KHS UMM — Multi-Selection & Checkout Pembayaran Tagihan (Versi PRD + UX Skill)  
 **Versi Dokumentasi:** `v2.4.0` (2026-12-17)  
 **Sumber Implementasi:** `index.html` (Tailwind CSS CDN v3), `css/tokens.css` (32 CSS custom properties), `css/layout.css`, `css/components.css`, `css/animations.css`  
-**Dokumen Terkait:** [`README.md`](README.md), [`skills/ux-skill.md`](skills/ux-skill.md), [`INTERACTION-SPEC.md`](INTERACTION-SPEC.md), [`UX-SPEC.md`](UX-SPEC.md), [`PRD-VS-PRD-UX-COMPARISON.md`](PRD-VS-PRD-UX-COMPARISON.md)
+**Dokumen Terkait:** [`README.md`](README.md), [`skills/ux-skill.md`](skills/ux-skill.md), [`INTERACTION-SPEC.md`](INTERACTION-SPEC.md), [`UX-SPEC.md`](UX-SPEC.md), [`PERBANDINGAN PRD ONLY & PRD+SKILL.md`](PERBANDINGAN%20PRD%20ONLY%20%26%20PRD%2BSKILL.md)
 
 Dokumen ini mendokumentasikan sistem desain aktual yang berjalan pada antarmuka pembayaran Info KHS UMM—mencakup token warna, verifikasi kontras WCAG 2.1, tipografi, grid responsif, pola komponen UI, elevasi, dan catatan audit konsistensi visual.
 
@@ -176,10 +176,9 @@ Lebar dan tinggi `6px × 6px`, *track* menggunakan `--color-bg-page` (`#f1f5f9`)
 - ~~**Token `bg-umm-maroon-soft` belum terdaftar di Tailwind:**~~ *(Selesai)* — Kelas latar kartu *mobile* terpilih pada `js/components/billingList.js` (baris 97) sudah diganti menjadi `bg-umm-light` sesuai `tailwind.config` di `index.html`.
 
 ### 7.2 Temuan Aktif (Backlog Iterasi Berikutnya)
-1. **Token `bg-umm-maroon-soft` belum terdaftar di Tailwind (`billingList.js` baris 97):** Kelas latar kartu *mobile* terpilih memakai `bg-umm-maroon-soft`, padahal `tailwind.config` di `index.html` mendefinisikan `umm.light` (`#FDF2F2`). Disarankan mengganti ke `bg-umm-light`.
-2. **Kontras putih di atas `emerald-600` (`#059669`):** Rasio kontrasnya **3,77:1** (cukup untuk elemen UI/teks besar, di bawah ambang AA normal `4,5:1`). Mengganti ke `bg-emerald-700` (`#047857`) menaikkan rasio menjadi **5,48:1**.
-3. **Kontras `--color-text-muted` (`#64748B`) pada kanvas `#F1F5F9`:** Mencapai **4,34:1** (sedikit di bawah `4,5:1`), meskipun di atas kartu putih sudah lulus (**4,76:1**). Gunakan `#475569` jika diletakkan langsung di atas latar halaman abu-abu.
-4. **Pemanggilan font `Inter`:** `--font-sans` menyebut `'Inter'`, tetapi belum ada tautan Google Fonts atau berkas *font* lokal di `index.html`, sehingga browser otomatis beralih ke *system UI font*.
-5. **Token tidak terpakai & perbedaan minor *hex*:** `umm.gold: '#D97706'` di `tailwind.config` belum dipakai di komponen mana pun. Selain itu, `skills/ux-skill.md` menyebut `#B45309` untuk teks *amber* dan `#047857` untuk *emerald*, sedangkan `css/tokens.css` menggunakan `#92400E` (`--color-warning-text`), `#065F46` (`--color-success-text`), dan `#059669` (`--color-success-solid`).
-6. **Cakupan `prefers-reduced-motion`:** Saat ini baru diterapkan pada `.sticky-checkout-drawer` di `css/layout.css`, belum mencakup *keyframe* di `css/animations.css`.
-7. **Konsistensi label status & ukuran *checkbox* *mobile*:** Kartu *mobile* menampilkan badge `AKTIF` (bukan `BELUM LUNAS` seperti di tabel *desktop*), dan ukuran *checkbox* *mobile* `w-5 h-5` (`20×20px`) lebih kecil dari anjuran `44×44px` di `ux-skill.md` (terbantu karena seluruh area `<article>` kartu dapat diklik).
+1. **Kontras putih di atas `emerald-600` (`#059669`):** Rasio kontrasnya **3,77:1** (cukup untuk elemen UI/teks besar, di bawah ambang AA normal `4,5:1`). Mengganti ke `bg-emerald-700` (`#047857`) menaikkan rasio menjadi **5,48:1**.
+2. **Kontras `--color-text-muted` (`#64748B`) pada kanvas `#F1F5F9`:** Mencapai **4,34:1** (sedikit di bawah `4,5:1`), meskipun di atas kartu putih sudah lulus (**4,76:1**). Gunakan `#475569` jika diletakkan langsung di atas latar halaman abu-abu.
+3. **Pemanggilan font `Inter`:** `--font-sans` menyebut `'Inter'`, tetapi belum ada tautan Google Fonts atau berkas *font* lokal di `index.html`, sehingga browser otomatis beralih ke *system UI font*.
+4. **Token tidak terpakai & perbedaan minor *hex*:** `umm.gold: '#D97706'` di `tailwind.config` belum dipakai di komponen mana pun. Selain itu, `skills/ux-skill.md` menyebut `#B45309` untuk teks *amber* dan `#047857` untuk *emerald*, sedangkan `css/tokens.css` menggunakan `#92400E` (`--color-warning-text`), `#065F46` (`--color-success-text`), dan `#059669` (`--color-success-solid`).
+5. **Cakupan `prefers-reduced-motion`:** Saat ini baru diterapkan pada `.sticky-checkout-drawer` di `css/layout.css`, belum mencakup *keyframe* di `css/animations.css`.
+6. **Konsistensi label status & ukuran *checkbox* *mobile*:** Kartu *mobile* menampilkan badge `AKTIF` (bukan `BELUM LUNAS` seperti di tabel *desktop*), dan ukuran *checkbox* *mobile* `w-5 h-5` (`20×20px`) lebih kecil dari anjuran `44×44px` di `ux-skill.md` (terbantu karena seluruh area `<article>` kartu dapat diklik).
