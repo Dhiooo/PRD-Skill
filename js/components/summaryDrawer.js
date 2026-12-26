@@ -18,7 +18,7 @@ export function renderSummaryDrawer(state) {
   const existingDrawer = root.querySelector('.sticky-checkout-drawer');
 
   // Sembunyikan footbar sepenuhnya jika belum ada tagihan yang dipilih (0 item)
-  if (metrics.selectedCount === 0) {
+  if (metrics.selectedCount === 0 || state.completedTicket) {
     if (existingDrawer) {
       existingDrawer.classList.remove('is-visible');
       existingDrawer.setAttribute('aria-hidden', 'true');
@@ -95,7 +95,7 @@ export function renderSummaryDrawer(state) {
           </div>
 
           <!-- Kanan: Total Real-Time & Tombol Lanjut Konfirmasi -->
-          <div class="flex items-center justify-between lg:justify-end gap-4 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
             <div class="text-left lg:text-right" aria-live="polite" aria-atomic="true">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Total Pembayaran

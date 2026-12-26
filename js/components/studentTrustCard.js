@@ -42,29 +42,7 @@ export function renderStudentTrustCard(state) {
           </div>
         </div>
 
-        <!-- Ringkasan Finansial 3 Kartu -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Sisa Kewajiban</p>
-            <p class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">
-              ${formatRupiah(metrics.totalUnpaidAll)}
-            </p>
-          </div>
-
-          <div class="bg-amber-50/70 border border-amber-200 rounded-xl px-4 py-3">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Tagihan Aktif</p>
-            <p class="text-base sm:text-lg font-extrabold text-amber-900 tabular-nums mt-0.5">
-              ${metrics.activeCountAll} Item
-            </p>
-          </div>
-
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-4 py-3">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Riwayat Lunas</p>
-            <p class="text-base sm:text-lg font-extrabold text-emerald-800 tabular-nums mt-0.5">
-              ${metrics.paidCountAll} Item
-            </p>
-          </div>
-        </div>
+        <dl class="flex flex-wrap gap-x-8 gap-y-2 shrink-0 cursor-default"><div><dt class="text-xs text-slate-500">Total sisa</dt><dd class="text-lg font-bold text-slate-900 tabular-nums">${formatRupiah(metrics.totalUnpaidAll)}</dd></div><div><dt class="text-xs text-slate-500">Tagihan aktif</dt><dd class="text-lg font-bold text-slate-900 tabular-nums">${metrics.activeCountAll} item</dd></div><div><dt class="text-xs text-slate-500">Riwayat lunas</dt><dd class="text-lg font-bold text-slate-900 tabular-nums">${metrics.paidCountAll} item</dd></div></dl>
       </div>
 
       <!-- Security & Locked Nominal Assurance Bar -->
@@ -75,7 +53,7 @@ export function renderStudentTrustCard(state) {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <p>
-              <strong class="text-slate-800">Proteksi Nominal Terkunci (Read-Only):</strong> Angka pembayaran ditarik langsung dari server Biro Keuangan UMM dan tidak dapat diubah manual.
+              <strong class="text-slate-800">Nominal terkunci otomatis.</strong>
             </p>
           </div>
 

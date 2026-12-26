@@ -41,7 +41,7 @@ function renderDesktopRow(bill, isSelected) {
       />`;
 
   const statusBadge = isPaid
-    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-sm">
+    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold tracking-wide text-emerald-700 cursor-default">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
@@ -130,7 +130,7 @@ function renderMobileCard(bill, isSelected) {
         <div class="shrink-0">
           ${
             isPaid
-              ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">LUNAS</span>`
+              ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-700 cursor-default">LUNAS</span>`
               : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AKTIF</span>`
           }
         </div>
@@ -220,9 +220,7 @@ export function renderBillingList(state) {
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">Daftar Rincian Tagihan Semester</h2>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Dikelompokkan berdasarkan status kewajiban agar Anda fokus pada tagihan aktif.
-            </p>
+            
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -283,9 +281,7 @@ export function renderBillingList(state) {
                           Tagihan Aktif — Belum Lunas (${activeBills.length} Item)
                         </h3>
                       </div>
-                      <span class="text-[11px] font-medium text-amber-800 hidden sm:inline">
-                        Klik baris atau kotak centang untuk memilih
-                      </span>
+                      
                     </div>
 
                     <!-- Desktop Table -->
@@ -322,7 +318,7 @@ export function renderBillingList(state) {
                           Riwayat Tagihan Lunas — Sisa Rp 0 (${paidBills.length} Item)
                         </h3>
                       </div>
-                      <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-800">
+                      <span class="inline-flex items-center gap-1 text-xs font-bold text-white bg-emerald-700 border border-emerald-800 rounded-full px-4 py-2 shadow-sm shrink-0">
                         <span>${isPaidHistoryExpanded ? 'Sembunyikan' : 'Tampilkan'}</span>
                         <svg class="w-4 h-4 transition-transform ${isPaidHistoryExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
